@@ -8,18 +8,14 @@
   // its size and gives up its ink.
   .plate.page-skeleton
     .bone
-      @include skeleton.bone(0)
+      @include skeleton.line(var(--bone-width))
 
-      display: block
-      width: var(--bone-width)
-      height: 0.5lh
-      margin-block: 0.25lh
-
-    // Whole lines of a paragraph, the gaps between them cut out of one block.
+    // Whole lines of a paragraph, the gaps between them cut out of one block:
+    // one bone for many lines, which the brick's single-line bone cannot draw.
     .bone.lines
       height: calc(var(--lines) * 1lh)
       margin-block: 0
-      mask: repeating-linear-gradient(transparent 0 0.25lh, black 0.25lh 0.75lh, transparent 0.75lh 1lh)
+      mask: repeating-linear-gradient(transparent 0 calc((1lh - 0.75em) / 2), black calc((1lh - 0.75em) / 2) calc((1lh + 0.75em) / 2), transparent calc((1lh + 0.75em) / 2) 1lh)
 
     // The tint is mixed from the ink, never from the action's ground-coloured label.
     // Terms and answers drawn as one bar a line, not split into two columns.

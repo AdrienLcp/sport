@@ -1,5 +1,4 @@
 import type React from 'react'
-import { startTransition, useEffect, useState } from 'react'
 import {
   generatePath,
   isRouteErrorResponse,
@@ -7,7 +6,6 @@ import {
   useLoaderData,
   useLocation,
   useNavigate,
-  useNavigation,
   useOutlet,
   useParams,
   useRouteError,
@@ -152,31 +150,4 @@ export const useRouteFailure = (): string => {
     return `${error.status} ${error.statusText}`.trim()
   }
   return error instanceof Error ? error.message : String(error)
-}
-
-/** Where the navigation under way is going, or `null` when none is. */
-export const usePendingPath = (): string | null =>
-  useNavigation().location?.pathname ?? null
-
-/**
- * Where a navigation still under way after `afterMs` is going, or `null`: a
- * wait that settles sooner leaves the page being left on screen. Set in a
- * transition, so the page cross-fades into what stands in for the next one.
- */
-export const useSlowNavigationPath = (afterMs: number): string | null => {
-  const pendingPath = usePendingPath()
-  const [slowPath, setSlowPath] = useState<string | null>(null)
-
-  useEffect(() => {
-    if (pendingPath === null) {
-      setSlowPath(null)
-      return
-    }
-    const timer = window.setTimeout(() => {
-      startTransition(() => setSlowPath(pendingPath))
-    }, afterMs)
-    return () => window.clearTimeout(timer)
-  }, [afterMs, pendingPath])
-
-  return pendingPath !== null && slowPath === pendingPath ? pendingPath : null
 }

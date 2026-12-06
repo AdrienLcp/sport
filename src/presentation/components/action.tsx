@@ -1,7 +1,5 @@
 import type React from 'react'
 
-import { usePendingPath } from '@/infrastructure/router/navigation'
-
 import { Button } from './button'
 import { Link } from './link'
 
@@ -53,16 +51,8 @@ export const ActionLink: React.FC<ActionLinkProps> = ({
   href,
   label,
   tone
-}) => {
-  const isPending = usePendingPath() === href
-
-  return (
-    <Link
-      className={classNameOf(tone)}
-      data-pending={isPending || undefined}
-      href={href}
-    >
-      <span className='action-label'>{label}</span>
-    </Link>
-  )
-}
+}) => (
+  <Link className={classNameOf(tone)} href={href}>
+    <span className='action-label'>{label}</span>
+  </Link>
+)

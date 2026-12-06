@@ -19,7 +19,7 @@ export const RouteFallback: React.FC = () => {
   const Skeleton = pageAt(useCurrentPath())?.Skeleton ?? null
 
   return (
-    <ViewTransition default='none' exit='auto'>
+    <ViewTransition default='none' exit='fade-leave'>
       <div className='route-fallback'>
         <AppShell>{Skeleton !== null && <Skeleton />}</AppShell>
       </div>
