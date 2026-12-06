@@ -1,5 +1,7 @@
 import type React from 'react'
 
+import { usePendingPath } from '@/infrastructure/router/navigation'
+
 import { Button } from './button'
 import { Link } from './link'
 
@@ -43,13 +45,24 @@ type ActionLinkProps = {
   tone?: ActionTone
 }
 
-/** The same action, drawn identically, when pressing it moves to another page. */
+/**
+ * The same action, drawn identically, when pressing it moves to another page;
+ * held pressed while that page loads.
+ */
 export const ActionLink: React.FC<ActionLinkProps> = ({
   href,
   label,
   tone
-}) => (
-  <Link className={classNameOf(tone)} href={href}>
-    <span className='action-label'>{label}</span>
-  </Link>
-)
+}) => {
+  const isPending = usePendingPath() === href
+
+  return (
+    <Link
+      className={classNameOf(tone)}
+      data-pending={isPending || undefined}
+      href={href}
+    >
+      <span className='action-label'>{label}</span>
+    </Link>
+  )
+}

@@ -318,6 +318,10 @@ What the app needs to say about itself sits in a framed band above the plate, ne
 
 The colophon's controls are the manual's own pieces: choices are ledger lines (the chosen one bold, its state in `signal-ink`), a switch is the shopping list's square tick, weekdays are framed cells that ink when a reminder falls on them, and the time is a ruled field like a reading.
 
+### Waits
+
+A page that has not arrived is drawn as its own plate in bones: the frame, the head band with its label when the page prints a fixed one, and every piece — headline, prose lines, ledger lines, fields, actions — as a flat tint of the ink at the size the page will give it, a slow sheen crossing them. Each page has its skeleton beside it (`journal-page.tsx` → `journal-page-skeleton.tsx`), laid out by the same plate classes and layout mixins, so a change to the page changes its skeleton in the same commit; `page-skeletons.ts` says which address waits under which. On a cold load the skeleton stays the bare ground for a beat and fades in; on a navigation the page being left stays up for that beat, its press held pressed (`data-pending`), then cross-fades into the skeleton. Either way the page cross-fades into the same boxes when it lands — a React `<ViewTransition>` — and under reduced motion the sheen stops and the fades go. The skeleton is `aria-hidden`; a visually hidden status says the page is opening once the wait outlasts the beat.
+
 ### Browser surfaces
 
 Selection is `ink` on `ground` inverted, the caret is cinnabar, the scrollbar is `rule` on `ground` and thin, the focus ring is a 2px cinnabar outline at 3px offset, and `-webkit-tap-highlight-color` is cleared. These ship with the design; they are not defaults left alone.

@@ -1,0 +1,14 @@
+@use '../../presentation/styles/typography'
+
+@layer components
+  .session-page-skeleton
+    .register-label
+      @include typography.caps
+
+      margin-top: var(--space-xs)
+
+      + .ledger
+        margin-top: 0
+
+    .facts
+      margin-top: var(--space-s)

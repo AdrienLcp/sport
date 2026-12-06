@@ -64,6 +64,7 @@ export const EN_DICTIONARY = defineDictionary({
       reps: 'reps',
       seconds: 'seconds'
     },
+    waiting: 'Opening the page',
     week: 'Week {week}'
   },
   documentTitle: {

@@ -357,8 +357,13 @@
       &[data-hovered]
         background: var(--ink-bright)
 
-      &[data-pressed]
+      // Held pressed while the page it opens loads, so the press shows it took.
+      &[data-pressed],
+      &[data-pending]
         background: var(--ink-soft)
+
+      &[data-pending]
+        cursor: progress
 
       // Nothing to note yet: the button says so and stops taking taps, rather
       // than looking live and doing nothing. 4.57:1, measured.
@@ -381,7 +386,8 @@
           background: transparent
           box-shadow: var(--inset-hairline-dim)
 
-        &[data-pressed]
+        &[data-pressed],
+        &[data-pending]
           color: var(--ink-soft)
           background: var(--rule-faint)
           box-shadow: var(--inset-hairline-dim)

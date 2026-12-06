@@ -1,0 +1,43 @@
+// The bones a page's skeleton is built from, laid out by the plate's own rules:
+// a bone only owes the plate its size, and takes it from the type it sits in.
+
+@use '@adrienlcp/styles/skeleton'
+
+@layer components
+  // Compounded so a bone wins over the piece it stands in for: an action keeps
+  // its size and gives up its ink.
+  .plate.page-skeleton
+    .bone
+      @include skeleton.bone(0)
+
+      display: block
+      width: var(--bone-width)
+      height: 0.5lh
+      margin-block: 0.25lh
+
+    // Whole lines of a paragraph, the gaps between them cut out of one block.
+    .bone.lines
+      height: calc(var(--lines) * 1lh)
+      margin-block: 0
+      mask: repeating-linear-gradient(transparent 0 0.25lh, black 0.25lh 0.75lh, transparent 0.75lh 1lh)
+
+    // The tint is mixed from the ink, never from the action's ground-coloured label.
+    // Terms and answers drawn as one bar a line, not split into two columns.
+    .facts
+      display: block
+
+    .action.bone
+      height: auto
+      color: var(--ink)
+      margin-block: var(--space-m) 0
+      box-shadow: none
+
+      &.ghost
+        margin-top: var(--space-s)
+
+    // The band's label is trimmed at its baseline: the bar stands on the
+    // baseline, a capital high, as tall overall as the trimmed line.
+    .plate-head .bone
+      flex: 0 1 auto
+      height: 1cap
+      margin-block: calc(0.5lh + 0.4em - 1cap) 0
