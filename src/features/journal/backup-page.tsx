@@ -1,16 +1,9 @@
 import type React from 'react'
 import { useState } from 'react'
 
-import {
-  readProfileSettingsOrEmpty,
-  saveProfileSettings
-} from '@/features/profile-settings/use-profile-settings'
-import {
-  readTrainingLogOrEmpty,
-  saveTrainingLog
-} from '@/features/program/use-training-log'
-import { readTableOrEmpty, saveTable } from '@/features/table/use-table'
-import type { IsoDay } from '@/helpers/days'
+import { saveProfileSettings } from '@/features/profile-settings/use-profile-settings'
+import { saveTrainingLog } from '@/features/program/use-training-log'
+import { saveTable } from '@/features/table/use-table'
 import { downloadTextFile, readFileText } from '@/infrastructure/browser'
 import { today } from '@/infrastructure/clock'
 import { warnOnFailure } from '@/infrastructure/diagnostics'
@@ -29,10 +22,10 @@ import {
   type BackupRejection,
   backupFileName,
   countBackup,
-  gatherBackup,
   parseBackup,
   serializeBackup
 } from './backup'
+import { gatherHere } from './backup-here'
 import { shortDay } from './format'
 
 import './backup-page.sass'
@@ -42,14 +35,6 @@ const REJECTION_MESSAGES = {
   not_a_backup: 'backup.rejected.foreign',
   unreadable: 'backup.rejected.foreign'
 } as const satisfies Record<BackupRejection | 'unreadable', PlainTranslationKey>
-
-const gatherHere = (today: IsoDay): Backup =>
-  gatherBackup({
-    log: readTrainingLogOrEmpty(),
-    settings: readProfileSettingsOrEmpty(),
-    table: readTableOrEmpty(),
-    today
-  })
 
 type CountsProps = {
   backup: Backup

@@ -13,18 +13,24 @@ type PageSkeletonProps = {
    * plate's rules for that page lay the bones out where its pieces will land.
    */
   className: string
-  /** The head band's label, when the page prints a fixed one. */
-  title?: string
+  /** Printed dim at the right end of the band, when the page prints one it already knows. */
+  rank?: string
+  /** The head band's label, which the page prints unchanged. */
+  title: string
 }
 
 /**
  * The plate of a page that has not arrived: its frame, its head band and its
  * pieces drawn as bones. A picture, so it is hidden from assistive technology
- * and the wait is said by a status instead.
+ * and the wait is said by a status instead. Only for a page whose every piece
+ * is known before its code arrives — its own words, and the few figures it
+ * reads off the device, read the same way: a piece guessed wrong jumps as the
+ * page lands.
  */
 export const PageSkeleton: React.FC<PageSkeletonProps> = ({
   children,
   className,
+  rank,
   title
 }) => {
   const translate = useTranslate()
@@ -36,52 +42,55 @@ export const PageSkeleton: React.FC<PageSkeletonProps> = ({
         aria-hidden
         className={`plate single page-skeleton ${className}`}
       >
-        {title === undefined ? (
-          <header className='plate-head'>
-            <Bone width='45%' />
-          </header>
-        ) : (
-          <PlateHead title={title} />
-        )}
+        <PlateHead rank={rank} title={title} />
         {children}
       </article>
     </>
   )
 }
 
-type BoneProps = {
-  /** Any CSS length (default: the whole line). */
-  width?: string
+/**
+ * The wait of a page whose shape its numbers decide — the session, the journal,
+ * the curves — said in words where the plate will stand: any frame drawn ahead
+ * of them would be the wrong size.
+ */
+export const PageWait: React.FC = () => {
+  const translate = useTranslate()
+  const label = translate('common.waiting')
+
+  return (
+    <>
+      <WaitingStatus label={label} />
+      <p aria-hidden className='page-wait'>
+        {label}
+      </p>
+    </>
+  )
 }
 
-/** One line of text in its parent's type: a bar inside the line's own height. */
-export const Bone: React.FC<BoneProps> = ({ width = '100%' }) => (
-  <span className='bone' style={{ '--bone-width': width }} />
-)
-
-type LineBonesProps = {
-  /** How many lines, the last one shorter, as a paragraph's last line is. */
-  lines: number
+type TextBoneProps = {
+  /**
+   * The text the page prints there, already known, with its bold and its
+   * links as the page sets them: its lines become the bones.
+   */
+  text: React.ReactNode
 }
 
-/** A paragraph in its parent's type. */
-export const LineBones: React.FC<LineBonesProps> = ({ lines }) => (
-  <>
-    {lines > 1 && (
-      <span className='bone lines' style={{ '--lines': lines - 1 }} />
-    )}
-    <Bone width='60%' />
-  </>
+/** A known text, one bar a line, each as long as the line it stands for. */
+export const TextBone: React.FC<TextBoneProps> = ({ text }) => (
+  <span className='bone text'>{text}</span>
 )
 
 type ActionBoneProps = {
+  /** The press's own label, held invisible so the bone wraps as the press will. */
+  label: string
   /** `'ghost'` for a secondary exit, smaller than the plate's one action. */
   tone?: 'ghost'
 }
 
 /** A press of the page, at the size of the action it stands for. */
-export const ActionBone: React.FC<ActionBoneProps> = ({ tone }) => (
+export const ActionBone: React.FC<ActionBoneProps> = ({ label, tone }) => (
   <span className={tone === undefined ? 'action bone' : 'action ghost bone'}>
-    <span className='action-label'>{'\u00a0'}</span>
+    <span className='action-label'>{label}</span>
   </span>
 )

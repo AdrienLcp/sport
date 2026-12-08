@@ -2,38 +2,62 @@
 // a bone only owes the plate its size, and takes it from the type it sits in.
 
 @use '@adrienlcp/styles/skeleton'
+@use '../styles/typography'
 
 @layer components
   // Compounded so a bone wins over the piece it stands in for: an action keeps
   // its size and gives up its ink.
   .plate.page-skeleton
+    // One flat tint of the ink for every bone: mixed from the piece's own
+    // colour, a chosen line's cinnabar mark would draw as a signal.
     .bone
-      @include skeleton.line(var(--bone-width))
+      @include skeleton.bone
 
-    // Whole lines of a paragraph, the gaps between them cut out of one block:
-    // one bone for many lines, which the brick's single-line bone cannot draw.
-    .bone.lines
-      height: calc(var(--lines) * 1lh)
-      margin-block: 0
-      mask: repeating-linear-gradient(transparent 0 calc((1lh - 0.75em) / 2), black calc((1lh - 0.75em) / 2) calc((1lh + 0.75em) / 2), transparent calc((1lh + 0.75em) / 2) 1lh)
-
-    // The tint is mixed from the ink, never from the action's ground-coloured label.
-    // Terms and answers drawn as one bar a line, not split into two columns.
-    .facts
-      display: block
-
-    .action.bone
-      height: auto
       color: var(--ink)
-      margin-block: var(--space-m) 0
+
+    // A known text keeps its own words, out of sight, so each of its lines
+    // breaks where the page's will and its bar runs exactly as far.
+    // Each line's bar is cut down to the brick's line bone, 0.75em through
+    // the middle of the letters, rather than the whole height of the face.
+    // The box stays sliced across its lines: cloned, Chrome stops wrapping
+    // the paragraph `pretty` and breaks it elsewhere than the page.
+    .bone.text
+      -webkit-text-fill-color: transparent
+      mask: linear-gradient(transparent calc(50% - 0.375em), black 0 calc(50% + 0.375em), transparent 0)
+
+    // A block as a button is one, so the plate's own rules for the action —
+    // and each page's, beside a field or in a row of exits — place it.
+    .action.bone
+      display: block
       box-shadow: none
 
-      &.ghost
-        margin-top: var(--space-s)
+    .action.bone .action-label
+      visibility: hidden
 
-    // The band's label is trimmed at its baseline: the bar stands on the
-    // baseline, a capital high, as tall overall as the trimmed line.
-    .plate-head .bone
-      flex: 0 1 auto
-      height: 1cap
-      margin-block: calc(0.5lh + 0.4em - 1cap) 0
+    // What `text-field.sass` sets on a field's label and input, for the
+    // elements standing in for them: a skeleton holds no control.
+    .text-field .label
+      @include typography.caps
+
+      display: block
+      color: var(--ink-dim)
+
+    .text-field .value
+      @include typography.field-value
+
+      flex: 1 1 0
+      display: flex
+      align-items: center
+      min-width: 0
+      min-height: 3.5rem
+
+      // The empty field's dash, in the placeholder's own weight.
+      &.empty
+        @include typography.regular
+
+  // The wait said in words, where the plate will stand, in the ink of a note.
+  .page-wait
+    @include skeleton.after-a-beat
+
+    place-self: center
+    color: var(--ink-dim)

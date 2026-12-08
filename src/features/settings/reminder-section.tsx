@@ -13,11 +13,9 @@ import {
   type ReminderUpdate,
   useReminderSchedule
 } from '@/features/reminders/use-reminder-schedule'
-import { isStandaloneDisplay } from '@/infrastructure/browser'
 import {
   notificationPermission,
-  requestNotificationPermission,
-  wakeCapabilities
+  requestNotificationPermission
 } from '@/infrastructure/notifications'
 import { ActionButton } from '@/presentation/components/action'
 import { Switch } from '@/presentation/components/switch'
@@ -30,6 +28,7 @@ import type {
 import { useLatestOnly } from '@/presentation/use-latest-only'
 
 import { useSettingsData } from './settings-loader'
+import { closedReachKey } from './settings-words'
 
 /** 2024 opened on a Monday, so its first week spells the days out in ISO order. */
 const weekdayName = (translate: Translate, day: Weekday): string =>
@@ -179,23 +178,13 @@ const ReminderControls: React.FC<ReminderControlsProps> = ({
  */
 const HowItReaches: React.FC = () => {
   const translate = useTranslate()
-  const capabilities = wakeCapabilities()
-  const isInstalled = isStandaloneDisplay()
-
-  const closedKey = capabilities.canScheduleAhead
-    ? 'settings.reminders.reach.scheduled'
-    : capabilities.canWakePeriodically
-      ? isInstalled
-        ? 'settings.reminders.reach.periodic'
-        : 'settings.reminders.reach.periodicOnceInstalled'
-      : 'settings.reminders.reach.none'
 
   return (
     <dl className='facts reach'>
       <dt>{translate('settings.reminders.reach.openTerm')}</dt>
       <dd>{translate('settings.reminders.reach.open')}</dd>
       <dt>{translate('settings.reminders.reach.closedTerm')}</dt>
-      <dd>{translate(closedKey)}</dd>
+      <dd>{translate(closedReachKey())}</dd>
     </dl>
   )
 }

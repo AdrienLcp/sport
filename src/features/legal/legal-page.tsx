@@ -2,16 +2,6 @@ import type React from 'react'
 import { useId } from 'react'
 
 import { homePathFor, useGoBack } from '@/infrastructure/router/navigation'
-import {
-  DEVICE_DATABASE,
-  DEVICE_SHELF
-} from '@/infrastructure/storage/device-store'
-import { LOCALE_KEY } from '@/infrastructure/storage/locale-storage'
-import {
-  ACTIVE_PROFILE_KEY,
-  type StoredShelf,
-  storageKeyOf
-} from '@/infrastructure/storage/storage-profile'
 import { ActionButton } from '@/presentation/components/action'
 import { Link } from '@/presentation/components/link'
 import { Plate, PlateHead } from '@/presentation/components/plate'
@@ -19,29 +9,15 @@ import { VisuallyHidden } from '@/presentation/components/visually-hidden'
 import { ScreenTitle } from '@/presentation/head/screen-title'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
 import { RichText } from '@/presentation/i18n/rich-text'
-import type { PlainTranslationKey } from '@/presentation/i18n/translation'
-import { THEME_STORAGE_KEY } from '@/presentation/theme/theme-store'
 
 import {
   CNIL_COMPLAINT_HREF,
   HOST,
-  OFFLINE_CACHE_NAME,
-  PUBLISHER
+  PUBLISHER,
+  STORED_KEYS
 } from './legal-details'
 
 import './legal-page.sass'
-
-/** What each of a profile's shelves remembers, in the order the page lists them. */
-const SHELF_PURPOSES = {
-  log: 'legal.storage.log',
-  run: 'legal.storage.run',
-  settings: 'legal.storage.settings',
-  table: 'legal.storage.table'
-} as const satisfies Record<StoredShelf, PlainTranslationKey>
-
-const SHELVES = Object.keys(SHELF_PURPOSES).filter(
-  (shelf): shelf is StoredShelf => shelf in SHELF_PURPOSES
-)
 
 type StoredKeyProps = {
   children: React.ReactNode
@@ -164,33 +140,11 @@ export const LegalPage: React.FC = () => {
             <LegalSection heading={translate('legal.storage.heading')}>
               <p className='prose'>{translate('legal.storage.device')}</p>
               <dl className='stored-keys'>
-                {SHELVES.map((shelf) => (
-                  <StoredKey key={shelf} names={[storageKeyOf(shelf, 'own')]}>
-                    {translate(SHELF_PURPOSES[shelf])}
+                {STORED_KEYS.map(({ names, purpose }) => (
+                  <StoredKey key={purpose} names={names}>
+                    {translate(purpose)}
                   </StoredKey>
                 ))}
-                <StoredKey names={[LOCALE_KEY]}>
-                  {translate('legal.storage.locale')}
-                </StoredKey>
-                <StoredKey names={[THEME_STORAGE_KEY]}>
-                  {translate('legal.storage.theme')}
-                </StoredKey>
-                <StoredKey names={[ACTIVE_PROFILE_KEY]}>
-                  {translate('legal.storage.profile')}
-                </StoredKey>
-                <StoredKey
-                  names={SHELVES.map((shelf) =>
-                    storageKeyOf(shelf, 'specimen')
-                  )}
-                >
-                  {translate('legal.storage.specimen')}
-                </StoredKey>
-                <StoredKey names={[`${DEVICE_DATABASE} / ${DEVICE_SHELF}`]}>
-                  {translate('legal.storage.reminders')}
-                </StoredKey>
-                <StoredKey names={[OFFLINE_CACHE_NAME]}>
-                  {translate('legal.storage.offline')}
-                </StoredKey>
               </dl>
               <p className='prose'>{translate('legal.storage.erase')}</p>
             </LegalSection>
