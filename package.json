@@ -63,6 +63,7 @@
   "repository": "github:AdrienLcp/sport",
   "scripts": {
     "build": "pnpm typecheck && vite build",
+    "ci:watch": "node scripts/operations/ci-watch.ts",
     "deploy:personal": "node scripts/operations/deploy-personal-site.ts",
     "deps:upgrade": "corepack use pnpm@latest && pnpm up -L && biome migrate --write",
     "dev": "vite",

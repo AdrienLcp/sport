@@ -15,15 +15,16 @@ errors met most often.
 
 ## Scripts
 
-Every operation is one command; `--help` on this repository's own scripts
-(`deploy:personal`, `test:browser`, `icons`, the font script) says what it
-does, what it needs and how it exits. Exit codes: `0` done, `1` a step failed
-or the state was refused (the message says which).
+Every operation is one command; `--help` on any of them but `deps:upgrade`
+(a chain of pnpm commands, which runs anyway) says what it does,
+what it needs and how it exits. Exit codes: `0` done, `1` a step failed or
+the state was refused (the message says which), `2` a bad option; `ci:watch --no-wait` exits `3` on a run still going.
 
 | Command                                              | What it is for, and when                                                                                                        | Writes                                          |
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
 | `pnpm ship`                                          | Push `main` and follow the CI run that deploys the public demo; to deploy                                                       | pushes `main`                                   |
 | `pnpm deploy:personal [--dry-run]`                   | Validate the private build and deploy it to Netlify; `--dry-run` validates and checks it read the private programme, then stops | the Netlify site (nothing with `--dry-run`)     |
+| `pnpm ci:watch [<sha>]`                              | The CI run of a commit, job by job, and the failing log when it is red; after a push, or to read a failure                      | nothing                                         |
 | `pnpm secrets:sync`                                  | The CI's Cloudflare secrets, from Bitwarden; for a new repository or a renewed token                                            | GitHub repository secrets                       |
 | `pnpm deps:upgrade`                                  | Every dependency, pnpm and Biome's config to their latest; when updating them                                                   | `package.json`, the lockfile                    |
 | `pnpm hosting:create`                                | The Pages project, its domain and DNS record, the Netlify site, whichever is missing; before the first deploy, or to check      | on Cloudflare and Netlify, only what is missing |

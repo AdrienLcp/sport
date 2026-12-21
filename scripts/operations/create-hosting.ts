@@ -4,14 +4,21 @@ import { readSecret } from './bitwarden.ts'
 import { HOSTING } from './hosting.ts'
 import { isJsonRecord, readString, requestJson } from './json-api.ts'
 import { SECRET_ENTRIES } from './secret-entries.ts'
-import { exitWithError, printStep } from './shell.ts'
+import { exitOnHelp, exitWithError, printStep } from './shell.ts'
 
-/**
- * `pnpm hosting:create` — creates whatever piece of the hosting is missing,
- * and leaves alone what exists: the Cloudflare Pages project, its custom
- * domain and DNS record, and the Netlify site of the private build.
- * Safe to run again; it never deletes.
- */
+exitOnHelp(`pnpm hosting:create — creates whatever piece of the hosting is missing and
+leaves alone what exists: the Cloudflare Pages project, its custom domain and
+its DNS record, and the Netlify site of the private build. Run it before the
+first deploy, after deleting a piece by mistake, or just to check. Safe to run
+again; it never deletes or changes.
+
+Usage: pnpm hosting:create [-h, --help]
+
+Needs the Bitwarden entries "Cloudflare Pages token" and "Netlify token"
+(docs/operations/secrets.md). Writes on Cloudflare and Netlify only what is
+missing.
+Exits 0 when every piece exists, 1 when Cloudflare or Netlify refuses or a
+secret cannot be read. docs/operations/hosting.md`)
 
 const SCOPE = 'hosting:create'
 const CLOUDFLARE_API = 'https://api.cloudflare.com/client/v4'
@@ -54,6 +61,7 @@ const findPagesProject = async () => {
   return isJsonRecord(found.data.result) ? found.data.result : undefined
 }
 
+/** Created without a Git source, so a direct-upload project: the CI deploys to it. */
 const ensurePagesProject = async () => {
   const existing = await findPagesProject()
   if (existing) {
@@ -142,5 +150,5 @@ await ensureNetlifySite()
 
 printStep(
   SCOPE,
-  'done: run `pnpm secrets:sync` if the GitHub secrets are new, then `pnpm ship` or `pnpm deploy:personal`'
+  `done: keep ${pagesHost} in public/_headers, run \`pnpm secrets:sync\` if the GitHub secrets are new, then \`pnpm ship\` or \`pnpm deploy:personal\``
 )
