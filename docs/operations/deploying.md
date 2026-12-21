@@ -47,6 +47,10 @@ Expected: `Bitwarden: reading "Netlify token" …`, the master password prompt
 if the vault is locked, the `pnpm validate` output (its build line says
 `programme: private`), then netlify-cli's `Deploy is live!` with the site URL.
 
+`pnpm deploy:personal --dry-run` runs the same validation and the private
+build check, then stops before Bitwarden and Netlify: it ends with
+`dry run: the private build is valid, nothing sent to seance-adrien`.
+
 | Error                                          | Fix                                                                                                                                             |
 | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | A `Bitwarden …` message                        | See the table in [secrets.md](secrets.md).                                                                                                      |

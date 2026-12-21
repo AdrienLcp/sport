@@ -13,13 +13,29 @@ import { join } from 'node:path'
 import { readSecret } from './bitwarden.ts'
 import { HOSTING } from './hosting.ts'
 import { SECRET_ENTRIES } from './secret-entries.ts'
-import { exitWithError, REPOSITORY_ROOT, runCommand } from './shell.ts'
+import {
+  exitOnHelp,
+  exitWithError,
+  printStep,
+  REPOSITORY_ROOT,
+  runCommand
+} from './shell.ts'
 
-/**
- * `pnpm deploy:personal` — validates a build of the private programme and
- * deploys it to the owner's Netlify site. The token is read from Bitwarden
- * first, so a locked vault fails before the long validation.
- */
+exitOnHelp(`pnpm deploy:personal — validates a build of the private programme and
+deploys it to the owner's Netlify site, from this machine only. The token is
+read from Bitwarden first (not with --dry-run), so a locked vault fails before
+the long validation.
+Run it to put a new version of the private build online.
+
+Usage: pnpm deploy:personal [--dry-run] [-h, --help]
+
+  --dry-run  validate and check the build read the private programme, then
+             stop: no Bitwarden read, nothing sent to Netlify
+
+Needs private/programme/ on this machine and the Bitwarden entry "Netlify
+token" (docs/operations/secrets.md). Exits 0 once deployed (or checked with
+--dry-run), 1 when the validation fails, the build read the public programme,
+or the deploy fails, 2 on an unknown option. docs/operations/deploying.md`)
 
 const SCOPE = 'deploy:personal'
 const PRIVATE_BUILD_MARKER = 'programme: private'
@@ -45,9 +61,21 @@ const runCaptured = (command: string) =>
     child.on('close', (status) => resolve({ output, status }))
   })
 
-const secret = readSecret(SECRET_ENTRIES.netlifyToken)
-const netlifyToken =
-  secret.status === 'success' ? secret.data : exitWithError(SCOPE, secret.error)
+const options = process.argv.slice(2)
+const unknownOption = options.find((option) => option !== '--dry-run')
+if (unknownOption) {
+  console.error(`${SCOPE}: unknown option ${unknownOption}, see --help`)
+  process.exit(2)
+}
+const dryRun = options.includes('--dry-run')
+
+const readNetlifyToken = () => {
+  const secret = readSecret(SECRET_ENTRIES.netlifyToken)
+  return secret.status === 'success'
+    ? secret.data
+    : exitWithError(SCOPE, secret.error)
+}
+const netlifyToken = dryRun ? '' : readNetlifyToken()
 
 const validation = await runCaptured('pnpm validate')
 if (validation.status !== 0) {
@@ -58,6 +86,13 @@ if (!validation.output.includes(PRIVATE_BUILD_MARKER)) {
     SCOPE,
     `the build did not read the private programme, refusing to deploy it to ${HOSTING.netlifySite}`
   )
+}
+if (dryRun) {
+  printStep(
+    SCOPE,
+    `dry run: the private build is valid, nothing sent to ${HOSTING.netlifySite}`
+  )
+  process.exit(0)
 }
 
 // Outside any pnpm workspace: under one, netlify-cli asks which project to deploy

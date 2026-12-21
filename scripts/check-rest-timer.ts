@@ -4,13 +4,17 @@ import { today } from '../src/infrastructure/clock.ts'
 import { launchMutedBrowser, openCheckPage } from './checks/muted-browser.ts'
 import { startPreviewServer } from './checks/preview-server.ts'
 import { openWithWebFonts } from './checks/web-fonts.ts'
+import { exitOnHelp } from './operations/shell.ts'
 
-/**
- * The rest countdown keeps its width as it ticks, in the web font and in its
- * fallback face: the digits are tabular in both, so a second going by moves
- * nothing on the plate. The gap between the two faces is printed for every
- * run, to read, not to judge.
- */
+exitOnHelp(`pnpm test:browser — checks that the built rest countdown keeps its width
+as it ticks, in the web font and in its fallback face, in a muted Chromium
+against the preview server. The gap between the two faces is printed, to read,
+not to judge. Part of pnpm validate; run it alone after a font or timer change.
+
+Usage: pnpm test:browser [-h, --help]
+
+Needs a build (pnpm build) and Playwright's Chromium. Writes nothing.
+Exits 0 when the width holds, 1 when it moves or the page fails.`)
 
 const TIMER = '.rest-plate .time'
 

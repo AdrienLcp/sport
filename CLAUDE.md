@@ -13,3 +13,9 @@ browser you drive.
   pane: run the same line right after navigating, before any click.
 - The Playwright MCP launches Chromium with `--mute-audio`, as does
   `scripts/checks/muted-browser.ts`.
+
+## Operations
+
+Every mechanical action (deploy, secrets, hosting, icons, browser check) is a
+`pnpm` command listed in [`docs/operations/README.md`](docs/operations/README.md);
+run it rather than its steps.

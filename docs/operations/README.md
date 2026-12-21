@@ -13,6 +13,24 @@ errors met most often.
 | Set or renew the secrets       | `pnpm secrets:sync`    | [secrets.md](secrets.md)                             |
 | A step broke                   | —                      | [troubleshooting.md](troubleshooting.md)             |
 
+## Scripts
+
+Every operation is one command; `--help` on this repository's own scripts
+(`deploy:personal`, `test:browser`, `icons`, the font script) says what it
+does, what it needs and how it exits. Exit codes: `0` done, `1` a step failed
+or the state was refused (the message says which).
+
+| Command                                              | What it is for, and when                                                                                                        | Writes                                          |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `pnpm ship`                                          | Push `main` and follow the CI run that deploys the public demo; to deploy                                                       | pushes `main`                                   |
+| `pnpm deploy:personal [--dry-run]`                   | Validate the private build and deploy it to Netlify; `--dry-run` validates and checks it read the private programme, then stops | the Netlify site (nothing with `--dry-run`)     |
+| `pnpm secrets:sync`                                  | The CI's Cloudflare secrets, from Bitwarden; for a new repository or a renewed token                                            | GitHub repository secrets                       |
+| `pnpm deps:upgrade`                                  | Every dependency, pnpm and Biome's config to their latest; when updating them                                                   | `package.json`, the lockfile                    |
+| `pnpm hosting:create`                                | The Pages project, its domain and DNS record, the Netlify site, whichever is missing; before the first deploy, or to check      | on Cloudflare and Netlify, only what is missing |
+| `pnpm test:browser`                                  | The built rest countdown keeps its width as it ticks, in a muted Chromium; part of `pnpm validate`, alone after a font change   | nothing                                         |
+| `pnpm icons`                                         | The home-screen icons, from `public/favicon.svg` and `scripts/icons/maskable.svg`; after changing either SVG                    | `public/icons/*.png`                            |
+| `python scripts/add-tabular-figures.py <font.woff2>` | Tabular figures behind `tnum` in a new Libre Franklin woff2; when the font file is replaced (see the README's Licence section)  | the font file, in place                         |
+
 ## Where things live
 
 | What                  | Where                                                                                             |

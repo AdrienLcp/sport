@@ -1,11 +1,20 @@
-// Renders the home-screen icons from their SVG sources into public/icons/:
-//
-//   pnpm icons
-
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 import sharp from 'sharp'
+
+if (process.argv.includes('--help') || process.argv.includes('-h')) {
+  process.stdout.write(`pnpm icons — renders the home-screen icons (apple-touch-icon,
+192, 512 and the maskable 512) from public/favicon.svg and
+scripts/icons/maskable.svg into public/icons/. Run it after changing either SVG.
+
+Usage: pnpm icons [-h, --help]
+
+Overwrites the PNGs in public/icons/. Exits 0 once rendered, 1 on a missing or
+unreadable source.
+`)
+  process.exit(0)
+}
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
 

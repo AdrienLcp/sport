@@ -20,6 +20,10 @@ A file that has no digits, or already has `.tf` glyphs, is left untouched.
 import copy
 import sys
 
+if __name__ == "__main__" and ("-h" in sys.argv[1:] or "--help" in sys.argv[1:]):
+    print(__doc__)  # before the fontTools imports, so --help works before the venv exists
+    sys.exit(0)
+
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables import otTables
 from fontTools.ttLib.tables.TupleVariation import TupleVariation
