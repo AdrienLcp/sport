@@ -255,14 +255,24 @@
     // The same lines, picked by a tap: the front door's five sessions.
     .register
       > .choice
+        display: grid
+        grid-template-columns: minmax(0, 1fr)
+        align-items: stretch
+        min-height: var(--control-height)
+        padding: 0
+
+      // The press fills the line, its padding included.
+      .choice-target
         @include focus.ring-inset
 
-        min-height: var(--control-height)
+        display: flex
         align-items: center
+        gap: var(--space-s)
+        padding: var(--ledger-inset) 0
         cursor: pointer
         transition: color var(--transition-fast) var(--ease-out)
 
-        &[data-hovered]:not([data-state='live'], [data-pressed])
+        &[data-hovered]:not([data-pressed])
           color: var(--ink)
 
         &[data-pressed]

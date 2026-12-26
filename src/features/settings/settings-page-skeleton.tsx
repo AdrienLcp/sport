@@ -59,10 +59,14 @@ const ChoicesBone: React.FC<ChoicesBoneProps> = ({ choices, chosen }) => (
         key={label}
         lang={lang}
       >
-        <span className='label'>
-          <TextBone text={label} />
-        </span>
-        <span className='state'>{isChosen && <TextBone text={chosen} />}</span>
+        <div className='choice-target'>
+          <span className='label'>
+            <TextBone text={label} />
+          </span>
+          <span className='state'>
+            {isChosen && <TextBone text={chosen} />}
+          </span>
+        </div>
       </div>
     ))}
   </div>

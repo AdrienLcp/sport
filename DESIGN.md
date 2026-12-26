@@ -149,6 +149,7 @@ The world is read in a dark living room at the end of the day by someone tired, 
 The palette is two inks and one signal, and the discipline is that there is no third thing. A value that is neither ink nor signal does not exist here, which is why no arbitration gray was ever introduced to soften a decision. Contrast ratios are measured and written into the token file beside each value, not estimated.
 
 **Key Characteristics:**
+
 - One movement per plate; the plate is turned, never scrolled past
 - Two inks, one signal, zero arbitration gray
 - Depth by engraved inset hairline, never by shadow
@@ -178,6 +179,7 @@ A warm two-ink palette on printing black, with a single cinnabar signal held in 
 ### Tertiary — the figure's own inks
 
 The figures are drawn in their own values, and they live in the token file rather than on the plate, because the contact sheet and the decomposition strip draw the same figures outside it.
+
 - **`#938877` (fig-far)**: the far side of the body.
 - **`#7b7263` (fig-ghost)**: the other end of a gesture, shown in reduced-motion.
 - **`#6a6154` (fig-prop)**: floor, chair, step, table. The floor must be visible to say that the movement happens on the ground — an earlier value at `#4a4236` measured 1.9:1 against the plate and vanished.
@@ -282,6 +284,7 @@ There are no cards. The plate is the only container: ground background, the engr
 ### Ledger (signature component)
 
 The register of the five stations, and the system's most reused idea. A borderless list; each row is a baseline flex of address (3.6em, 0.8em, tracked), label, and state, separated by `rule-faint` hairlines with no rule under the last row.
+
 - **At rest:** `ink-dim`.
 - **Live:** `ink`, with its state in `signal-ink`.
 - **Done:** `ink-spent`, label struck through in `rule-mid` — the strike carries the state, the colour only steps back.

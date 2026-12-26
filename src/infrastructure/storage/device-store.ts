@@ -13,10 +13,7 @@ export const DEVICE_SHELF = 'device'
 
 /** Everything the worker reads, named once. */
 export type DeviceKey =
-  | 'last-session-day'
-  | 'last-shown-day'
-  | 'reminder-copy'
-  | 'reminder-schedule'
+  'last-session-day' | 'last-shown-day' | 'reminder-copy' | 'reminder-schedule'
 
 /** `'aborted'` is the caller's own doing and is never shown or logged. */
 export type DeviceStoreError = 'aborted' | 'unavailable'
