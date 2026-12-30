@@ -27,7 +27,6 @@ failed jobs once the cause is fixed — or straight away for a network hiccup.
 | CI deploy         | Step _skipped_                                                   | The repository lacks `CLOUDFLARE_API_TOKEN`: `pnpm secrets:sync` ([secrets.md](secrets.md)), then `gh run rerun <id>`. A run whose commit is no longer the head of `main` also skips it, on purpose: the newer run deploys. |
 | CI deploy         | `Authentication error [code: 10000]`                             | The Cloudflare token expired or lost a permission: renew it ([secrets.md](secrets.md)).                                                                                                                                     |
 | CI deploy         | `Refusing to deploy: the build did not use the public programme` | A private file reached the repository: remove it from git (`git rm --cached`), check `.gitignore`, ship.                                                                                                                    |
-| CI deploy         | `Project not found`                                              | The Pages project is gone: `pnpm hosting:create` ([hosting.md](hosting.md)).                                                                                                                                                |
 | Site              | Old version still showing                                        | Hard-reload; the service worker serves the previous build until the new one installs. Check the CI run deployed the commit you expect.                                                                                      |
 | Site              | Blank page, console errors                                       | Undo the deploy ([deploying.md](deploying.md)), then reproduce with `pnpm build` and `pnpm preview`.                                                                                                                        |
 | Any script        | A `Bitwarden …` message                                          | [secrets.md](secrets.md), _Common errors_.                                                                                                                                                                                  |
@@ -45,7 +44,7 @@ failed jobs once the cause is fixed — or straight away for a network hiccup.
   ```
 
   ```powershell
-  $env:BITWARDENCLI_APPDATA_DIR = "$HOME\bitwarden-personal"; $env:CLOUDFLARE_ACCOUNT_ID = "431a529079f2d76802b95056e39950f0"; $env:CLOUDFLARE_API_TOKEN = bw get password "Cloudflare Pages token"; pnpm dlx wrangler@4 pages deploy dist --project-name sport --branch main
+  $env:BITWARDENCLI_APPDATA_DIR = "$HOME\bitwarden-personal"; $env:CLOUDFLARE_ACCOUNT_ID = "431a529079f2d76802b95056e39950f0"; $env:CLOUDFLARE_API_TOKEN = bw get password "Cloudflare Pages token"; pnpm exec cf deploy ./dist
   ```
 
   Close the terminal afterwards: it holds the token.

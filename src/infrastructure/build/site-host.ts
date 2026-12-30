@@ -2,7 +2,7 @@ import type { Plugin } from 'vite'
 
 import { readsPrivateProgramme } from './programme-source.ts'
 
-/** Who serves the build: the public demo is on Cloudflare Pages, the owner's private build on Netlify. */
+/** Who serves the build: the public demo is on Cloudflare Workers, the owner's private build on Netlify. */
 export type SiteHost = 'cloudflare' | 'netlify'
 
 /**

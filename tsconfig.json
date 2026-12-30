@@ -10,5 +10,11 @@
   },
   "exclude": ["src/service-worker"],
   "extends": "@adrienlcp/tsconfig/web-app.json",
-  "include": ["private", "scripts", "src", "vite.config.ts"]
+  "include": [
+    "cloudflare.config.ts",
+    "private",
+    "scripts",
+    "src",
+    "vite.config.ts"
+  ]
 }

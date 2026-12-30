@@ -37,6 +37,7 @@
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
     "@vitest/coverage-v8": "5.1.2",
+    "cf": "^1.4.0",
     "cspell": "^10.7.0",
     "fake-indexeddb": "^6.2.9",
     "fontaine": "^1.1.1",

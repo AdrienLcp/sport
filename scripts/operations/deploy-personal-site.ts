@@ -114,7 +114,7 @@ cpSync(join(REPOSITORY_ROOT, 'dist'), join(staging, 'dist'), {
   recursive: true
 })
 // Netlify answers a deep link it has no file for with a 404, where Cloudflare
-// Pages falls back to the app by itself.
+// falls back to the app (cloudflare.config.ts).
 writeFileSync(join(staging, 'dist', '_redirects'), '/* /index.html 200\n')
 
 const deployed = runCommand(

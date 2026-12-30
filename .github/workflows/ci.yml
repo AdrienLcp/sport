@@ -17,6 +17,7 @@ jobs:
     env:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CF_SEND_TELEMETRY: 'false'
     steps:
       - uses: actions/checkout@v7
 
@@ -67,7 +68,7 @@ jobs:
         if: steps.head.outputs.is-head == 'true' && env.CLOUDFLARE_API_TOKEN != ''
         run: |
           grep -q 'programme: public' build.log || { echo 'Refusing to deploy: the build did not use the public programme.'; exit 1; }
-          pnpm dlx wrangler@4 pages deploy dist --project-name sport --branch main
+          pnpm exec cf deploy ./dist
 
   # Workflows break at run time: a typo in an expression or a context passes
   # as plain YAML and only fails when the step is reached.

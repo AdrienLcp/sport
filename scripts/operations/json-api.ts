@@ -1,15 +1,6 @@
 import { Result } from '@adrienlcp/result'
 
-export type JsonRecord = Record<string, unknown>
-
-export const isJsonRecord = (value: unknown): value is JsonRecord =>
-  typeof value === 'object' && value !== null && !Array.isArray(value)
-
-export const readString = (record: JsonRecord, key: string) => {
-  const value = record[key]
-
-  return typeof value === 'string' ? value : undefined
-}
+type JsonRecord = Record<string, unknown>
 
 type JsonRequest = {
   body?: JsonRecord

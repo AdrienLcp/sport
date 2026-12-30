@@ -2,6 +2,7 @@ coverage
 dist
 dev-dist
 node_modules
+.cloudflare
 
 *.tsbuildinfo
 *.local

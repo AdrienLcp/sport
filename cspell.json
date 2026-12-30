@@ -71,6 +71,7 @@
     "minmax",
     "monday",
     "nointeraction",
+    "nosniff",
     "nowrap",
     "nums",
     "oklch",
@@ -94,6 +95,7 @@
     "unminimize",
     "unstub",
     "wednesday",
-    "wght"
+    "wght",
+    "workerd"
   ]
 }

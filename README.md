@@ -80,7 +80,7 @@ secrets and what to do when a step breaks: [`docs/operations/`](docs/operations/
 pnpm ship             # push main; CI validates and deploys the public demo
 pnpm deploy:personal  # validate and deploy the private build to Netlify
 pnpm secrets:sync     # write the CI's Cloudflare secrets from Bitwarden
-pnpm hosting:create   # create whatever piece of the hosting is missing
+pnpm hosting:create   # create the private build's Netlify site if it is missing
 ```
 
 ## Develop

@@ -2,10 +2,10 @@
 
 Two sites are built from this repository:
 
-| Site                                          | Programme                      | Deployed by                               |
-| --------------------------------------------- | ------------------------------ | ----------------------------------------- |
-| https://sport.adrienlcp.com, Cloudflare Pages | public                         | CI, on every push to `main`               |
-| Netlify `seance-adrien`                       | private (`private/programme/`) | `pnpm deploy:personal`, from this machine |
+| Site                                            | Programme                      | Deployed by                               |
+| ----------------------------------------------- | ------------------------------ | ----------------------------------------- |
+| https://sport.adrienlcp.com, Cloudflare Workers | public                         | CI, on every push to `main`               |
+| Netlify `seance-adrien`                         | private (`private/programme/`) | `pnpm deploy:personal`, from this machine |
 
 ## The public demo — `pnpm ship`
 
